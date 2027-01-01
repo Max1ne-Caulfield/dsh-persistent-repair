@@ -1,0 +1,6 @@
+review.log
+*.log
+*.tgz
+.env*
+node_modules/
+.DS_Store
