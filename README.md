@@ -2,6 +2,8 @@
 
 为 DeepSeek Harness 添加「持续验收」开关。开启后，插件在当前轮结束前检查交付结果，把遗漏项送回同一轮继续处理。适合需要多次试验、容易停在进度汇报上的任务。
 
+Persistent in-turn verification for DeepSeek Harness. Instead of nudging the agent into a new turn after it stops, this plugin checks delivery evidence before the current turn ends, sends missing items back into the same turn, switches strategy on repeated failure, and only backs off when no new evidence appears.
+
 ## 安装
 
 需要支持 Cordis 插件、会话事件和模型调用的 DeepSeek Harness。使用 DSH CLI 安装桌面配置下的插件。
@@ -19,6 +21,16 @@ dsh plugin --profile desktop add github:Max1ne-Caulfield/dsh-persistent-repair
 3. 发送消息。运行时可用开关或 DSH 原生停止按钮中断。下一条独立任务需要重新开启。
 
 例如，可以让助手「修复导入空表时报错的问题，增加空表和正常表两组测试，运行后报告结果。不要发布或推送代码。」
+
+## 与催更式插件的区别
+
+市面上的持续/目标插件多为「一轮结束 → 外部催下一轮」。本插件在同一轮内验收：当前轮结束前对照交付清单检查证据，未达标就把遗漏项送回同一轮继续处理，不创建新的目标轮次。修复失败时要求换方法；有新证据（包括新的报错）立即继续、退避清零；只有连续没有新证据时才逐步延长等待。重试不设固定上限，直到真正完成、确需用户输入，或用户手动停止。
+
+## 实测演练
+
+- 防漏项：要求最终交付 31+16 与 7×9 两条算式及答案，第一次故意只给第一条。验收在同一轮发现遗漏并补齐 7×9=63，全程无人工催促。
+- 防谎报完成：要求实际调用计算工具算出 137×293，第一次模拟误报「已完成」。验收不认口头完成，逼其真正调用工具得到 40141 并报告。
+- 长重试：本地模拟连续失败 44 次、每次都有新证据，全程零退避，第 45 次通过。
 
 ## 如何判断完成
 
