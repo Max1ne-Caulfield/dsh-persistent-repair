@@ -4,11 +4,16 @@
 
 Persistent in-turn verification for DeepSeek Harness. Instead of nudging the agent into a new turn after it stops, this plugin checks delivery evidence before the current turn ends, sends missing items back into the same turn, switches strategy on repeated failure, and only backs off when no new evidence appears.
 
-## v3.2.0 · 打断重复汇报
+## v3.6.0 · 统一推理滑块、实时关闭与防空转加固
 
-当任务需要工具证据而助手只汇报进度时，插件会从支持的可用工具中点名一个，指定检查对象和预期结果。若仍然没有新证据，插件会用较短的上下文另选检查方法，并过滤相似建议。模型仍有可能不执行建议，插件不会绕过权限直接执行命令。
+- 统一 Codex 风格「模型选择 + 推理档位 + 长按 `∞` 启用持续模式」滑块面板（支持 `Ctrl+Shift+M`、Max 蓝色星云 / Persistent 紫色星云动效）。
+- 新增独立实时关闭按钮与 `/persist off` 命令，在不停止整轮任务的情况下立即取消自动续跑与等待。
+- 区分全局禁改与局部保留要求（如“不要改坏竖屏”），修复 `blockedText` 对普通报错中“拒绝/不允许”的误拦。
+- 增强 `protect()` 暂停保护与大上下文防空转：遇 `missing start` 直接暂停，用户选择「换路径再试一次」后立即执行不再二次退避。
+- 修复只读工具/命令（如 `grep` 提到 `writeFile`/`pytest`）误触发已修改状态、原生 `/goal` 激活时未完全让位、中途插话丢失 pending `calls`、`updateTasks()` 引用空白归一化不一致、空草稿误亮运行态等问题。
+- 放开 Codex 风格简短进展说明：调工具时可附带 1～2 句进展，同时继续拦截纯文字不调工具结束步骤。
 
-公开包名沿用 `dsh-persistent-repair`。如果之前安装了本地测试版 `dsh-persistent-action` 或 `dsh-persistent-verify`，请先停用测试版，避免重复运行。
+公开包名沿用 `dsh-persistent-repair`。如果之前安装了本地测试版 `dsh-persistent-control`、`dsh-persistent-action` 或 `dsh-persistent-verify`，请先停用旧版，避免重复运行。
 
 ## 安装
 
@@ -68,6 +73,10 @@ npm pack --dry-run
 测试模拟 DSH 事件和模型响应，覆盖普通会话、缺失证据、重复汇报、派发回执、连续 44 次不同错误后通过，以及停止信号。测试不调用付费服务。实际使用还依赖宿主提供的接口，暂未验证所有系统和版本。
 
 ## 更新日志
+
+### v3.6.0（2027-01-02）
+
+升级到统一滑块 UI 与实时关闭（`/persist off`），加固防空转、误判只读/阻塞、低信号过滤、只读命令误判修改、原生 `/goal` 让位与 `client.js` 空草稿保护，并放开调工具时的 1～2 句简短进展说明。
 
 ### v3.2（2027-01-01）
 
