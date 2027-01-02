@@ -1,35 +1,50 @@
 {
-    "name":  "dsh-persistent-repair",
-    "version":  "3.7.0",
-    "private":  true,
-    "type":  "module",
-    "description":  "持续模式 · 同轮执行与独立验收",
-    "main":  "./host-3.7.0.js",
-    "exports":  {
-                    ".":  "./host-3.7.0.js",
-                    "./client":  "./client.js",
-                    "./package.json":  "./package.json",
-                    "./cordis.patch.yml":  "./cordis.patch.yml"
-                },
-    "dsh":  {
-                "bundle":  {
-                               "patch":  "./cordis.patch.yml"
-                           },
-                "client":  {
-                               "platform":  "web"
-                           }
-            },
-    "license":  "MIT",
-    "repository":  {
-                       "type":  "git",
-                       "url":  "git+https://github.com/Max1ne-Caulfield/dsh-persistent-repair.git"
-                   },
-    "files":  [
-                  "host-3.7.0.js",
-                  "client.js",
-                  "cordis.patch.yml"
-              ],
-    "scripts":  {
-                    "test":  "node --test test/*.test.js"
-                }
+  "name": "dsh-persistent-repair",
+  "version": "3.8.0",
+  "type": "module",
+  "description": "持续模式 · 同轮执行、独立验收模型选择 UI 与安全 Git 快照回滚",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "persistent",
+    "verification",
+    "rollback"
+  ],
+  "main": "./host-3.8.0.js",
+  "exports": {
+    ".": "./host-3.8.0.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Max1ne-Caulfield/dsh-persistent-repair.git"
+  },
+  "homepage": "https://github.com/Max1ne-Caulfield/dsh-persistent-repair#readme",
+  "bugs": {
+    "url": "https://github.com/Max1ne-Caulfield/dsh-persistent-repair/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "files": [
+    "host-3.8.0.js",
+    "client.js",
+    "cordis.patch.yml"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
 }

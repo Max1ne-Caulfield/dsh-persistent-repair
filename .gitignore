@@ -1,4 +1,6 @@
 review.log
+review-config.json
+rollback-config.json
 *.log
 *.tgz
 .env*

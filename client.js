@@ -53,7 +53,7 @@ window.__ModuleLoader__.load({id:"dsh-persistent-repair",factory:require=>{
  .dp36-slider.drag .dp36-thumb,.dp36-slider.drag .dp36-fill{transition:none}
  .dp36-slider.drag .dp36-thumb{box-shadow:0 0 0 4px #ffffff1f,0 1px 6px #0002}
  .dp36-slider[aria-disabled=true]{opacity:.65;cursor:default}
- .dp36-note{position:absolute;left:0;right:0;bottom:52px;text-align:center;color:#ffbcac;background:#302e30;line-height:19px;font-size:12px;border-radius:9px;padding:3px}
+ .dp36-note{position:absolute;left:0;right:0;bottom:76px;text-align:center;color:#ffbcac;background:#302e30;line-height:19px;font-size:12px;border-radius:9px;padding:3px}
  @keyframes dp36stars{0%{opacity:.14;transform:translate(-4px,2px) scale(.66)}60%{opacity:.78}100%{opacity:.36;transform:translate(6px,-2px) scale(1.16)}}
  @keyframes dp36level{from{opacity:.35;transform:translateY(3px)}}
  @keyframes dp36glow{from{background-position:0 50%}to{background-position:100% 50%}}
@@ -68,10 +68,40 @@ window.__ModuleLoader__.load({id:"dsh-persistent-repair",factory:require=>{
  .dp37-tip{position:fixed;inset:auto;margin:0;white-space:nowrap;padding:6px 7px 6px 15px;font:500 16px/23px "Segoe UI","Microsoft Yahei UI",sans-serif;color:#f3f2f3;background:#2b292b;border:1px solid #ffffff0c;border-radius:20px;box-shadow:0 5px 15px #0002;pointer-events:none}
  .dp37-tip:popover-open{display:flex;gap:12px;animation:dp36level .14s ease-out}
  .dp37-tip kbd{font:inherit;font-size:15px;line-height:23px;color:#fff;padding:0 8px;background:#ffffff38;border-radius:13px}
- .dp36-panel{background:linear-gradient(165deg,#2d2b2d,#302e30);height:120px;overflow:hidden;transition:height .21s cubic-bezier(.2,.82,.26,1)}
+ .dp36-panel{background:linear-gradient(165deg,#2d2b2d,#302e30);height:148px;overflow:hidden;transition:height .21s cubic-bezier(.2,.82,.26,1)}
  .dp36-panel .dp36-level{font-size:17px;top:12px}
- .dp36-panel .dp36-slider{bottom:10px}
+ .dp36-panel .dp36-slider{bottom:36px}
  .dp36-panel .dp36-model{top:36px}
+ .dp36-panel button.dp37-review-row{position:absolute;left:12px;right:12px;bottom:6px;height:26px;padding:0 10px;border-top:1px solid #ffffff0d;border-radius:0 0 12px 12px;justify-content:space-between;font-size:12px;color:#b2afb2;font-weight:450;gap:6px;transition:color .15s,background .15s}
+ .dp36-panel button.dp37-review-row:hover{color:#f0eef0;background:#ffffff08}
+ .dp36-panel button.dp37-review-row.custom{color:#c9a6ff}
+ .dp37-efforts{display:flex;gap:4px;padding:4px 8px 6px}
+ .dp37-menu button.dp37-epill{flex:1;height:24px;border-radius:12px;font-size:11.5px;color:#b7b4b7;background:#ffffff08;border:1px solid #ffffff0d;transition:background .14s,color .14s,border-color .14s}
+ .dp37-menu button.dp37-epill:hover{background:#ffffff14;color:#fff}
+ .dp37-menu button.dp37-epill.on{background:#7c4dff33;border-color:#b987fc88;color:#e4d3ff;font-weight:600}
+ .dp36-panel button.dp36-history{position:absolute;top:8px;left:6px}
+ .dp37-snap-dot{position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:#7ee787;box-shadow:0 0 5px #7ee787aa;pointer-events:none}
+ .dp37-snap-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 8px 6px}
+ .dp37-snap-meta{font-size:12px;color:#b2afb2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+ .dp37-menu button.dp37-snap-btn{flex-shrink:0;height:25px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:600;color:#e8f5ea;background:#2f6f4488;border:1px solid #7ee78755;transition:background .14s}
+ .dp37-menu button.dp37-snap-btn:hover:not(:disabled){background:#3b8a55aa;color:#fff}
+ .dp37-menu button.dp37-snap-toggle{width:100%;height:28px;padding:0 9px;justify-content:space-between;border-radius:8px;font-size:12px;color:#b7b4b7;margin-bottom:4px}
+ .dp37-snap-switch{width:28px;height:16px;border-radius:99px;background:#ffffff1a;position:relative;flex-shrink:0;transition:background .16s}
+ .dp37-snap-switch:before{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#d8d5d8;transition:transform .16s}
+ .dp37-snap-switch.on{background:#3b8a55}
+ .dp37-snap-switch.on:before{transform:translateX(12px);background:#fff}
+ .dp37-snap-item{border-radius:10px;transition:background .13s}
+ .dp37-snap-item:hover{background:#ffffff08}
+ .dp37-menu button.dp37-snap-row{width:100%;padding:6px 10px;min-height:36px;border-radius:10px;justify-content:space-between;text-align:left;gap:8px}
+ .dp37-snap-info{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}
+ .dp37-snap-label{font-size:13px;color:#f4f2f4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .dp37-snap-sub{font-size:11px;color:#9d9a9d;font-variant-numeric:tabular-nums}
+ .dp37-snap-confirm{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 10px 7px;font-size:11.5px;color:#ffd2a6}
+ .dp37-snap-actions{display:flex;gap:4px;flex-shrink:0}
+ .dp37-menu button.dp37-snap-act{height:22px;padding:0 8px;border-radius:8px;font-size:11.5px;background:#ffffff12;color:#e6e3e6}
+ .dp37-menu button.dp37-snap-act.danger{background:#c2410c88;color:#fff;border:1px solid #fb923c66}
+ .dp37-menu button.dp37-snap-act.danger:hover:not(:disabled){background:#ea580caa}
+ .dp37-menu .dp37-ok{color:#9bd6a8}
  .dp36-panel.dp37-list{height:min(var(--list-h),var(--room,400px));background:linear-gradient(155deg,#2a282a,#312f31)}
  .dp37-view{position:absolute;inset:0;transition:transform .22s cubic-bezier(.2,.82,.26,1),opacity .16s}
  .dp37-list .dp37-view{transform:translateX(-40%);opacity:0;pointer-events:none;visibility:hidden}
@@ -121,7 +151,7 @@ window.__ModuleLoader__.load({id:"dsh-persistent-repair",factory:require=>{
  @media(prefers-reduced-motion:reduce){.dp38-word:after{animation:none;clip-path:none}.dp38-charging .dp36-slider.infinite .dp36-thumb{animation:none}}
  @media(prefers-reduced-motion:reduce){.dp36 *,.dp36-panel:popover-open{animation:none!important;transition:none!important}.dp36-starfield i,.dp36-cosmos i{opacity:.55}}
  `
- const icons={check:"M3.5 12.4 10 19 20.5 5",loop:"M12 12C9.4 9 8 7.7 5.9 7.7a4.3 4.3 0 1 0 0 8.6c4.2 0 8-8.6 12.2-8.6a4.3 4.3 0 1 1 0 8.6C16 16.3 14.6 15 12 12Z",flash:"M13.7 2.5 4 13h7l-.7 8.5L20 10h-7l.7-7.5Z",reset:"M3.5 4v5h5M4 8.5a9 9 0 1 1-.5 6.5",chev:"m9 5 7 7-7 7"}
+ const icons={check:"M3.5 12.4 10 19 20.5 5",loop:"M12 12C9.4 9 8 7.7 5.9 7.7a4.3 4.3 0 1 0 0 8.6c4.2 0 8-8.6 12.2-8.6a4.3 4.3 0 1 1 0 8.6C16 16.3 14.6 15 12 12Z",flash:"M13.7 2.5 4 13h7l-.7 8.5L20 10h-7l.7-7.5Z",history:"M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2",reset:"M3.5 4v5h5M4 8.5a9 9 0 1 1-.5 6.5",chev:"m9 5 7 7-7 7"}
  const icon=(name,width=19)=>h("svg",{width,height:width,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.55,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":true},h("path",{d:icons[name]}))
  const stars=Array.from({length:3},(_,layer)=>{
    const background=Array.from({length:16},(_,j)=>{
@@ -260,10 +290,91 @@ window.__ModuleLoader__.load({id:"dsh-persistent-repair",factory:require=>{
        return ()=>clearTimeout(t)
      }
    },[armed,hasBody,running,sid,busy])
-   const [list,setList]=R.useState(false),[focusKey,setFocusKey]=R.useState(null)
-   const menuRef=R.useRef(null),pickRef=R.useRef(null)
+   const [view,setView]=R.useState("slider"),[focusKey,setFocusKey]=R.useState(null)
+   const list=view==="list",isReview=view==="review",isRollback=view==="rollback",inSub=view!=="slider"
+   const menuRef=R.useRef(null),reviewRef=R.useRef(null),snapRef=R.useRef(null),pickRef=R.useRef(null),reviewBtnRef=R.useRef(null),snapBtnRef=R.useRef(null)
+   const [snapState,setSnapState]=R.useState(null),[snapBusy,setSnapBusy]=R.useState(false),[snapErr,setSnapErr]=R.useState(""),[snapMsg,setSnapMsg]=R.useState(""),[confirmSnap,setConfirmSnap]=R.useState(null)
+   function parseSnapJson(res){
+     const txt=res?.ok&&res.value?.result?.kind==="success"?res.value.result.text||"":""
+     if(!txt.startsWith("SNAP_JSON:"))return null
+     try{return JSON.parse(txt.slice(10))}catch{return null}
+   }
+   async function syncSnap(){
+     try{
+       const res=await ctx.remote.commands.execute(sid,"/persist snap status --json",[])
+       const data=parseSnapJson(res)
+       if(data)setSnapState(data)
+     }catch{}
+   }
+   async function runSnapCmd(cmd,clearConfirm=true){
+     if(snapBusy)return
+     setSnapBusy(true);setSnapErr("");setSnapMsg("")
+     try{
+       const res=await ctx.remote.commands.execute(sid,cmd+" --json",[])
+       const data=parseSnapJson(res)
+       if(!data)throw Error("命令未返回结果")
+       setSnapState(prev=>({...prev,...data,snapshots:data.snapshots??prev?.snapshots??[]}))
+       if(data.ok){if(data.message)setSnapMsg(data.message);if(clearConfirm)setConfirmSnap(null)}
+       else setSnapErr(data.message||"操作失败")
+     }catch(err){setSnapErr(String(err?.message||"操作失败").slice(0,40))}
+     finally{setSnapBusy(false)}
+   }
+   const rCacheKey="dsh-persistent-review-v1"
+   const [reviewCfg,setReviewCfg]=R.useState(()=>{
+     try{const raw=localStorage.getItem(rCacheKey);if(raw){const d=JSON.parse(raw);if(d&&d.provider&&d.model)return {provider:d.provider,model:d.model,effort:d.effort||"auto"}}}catch{}
+     return null
+   })
+   const [reviewDraftEff,setReviewDraftEff]=R.useState(()=>reviewCfg?.effort||"auto")
+   const [reviewBusy,setReviewBusy]=R.useState(false),[reviewErr,setReviewErr]=R.useState(""),[reviewFocus,setReviewFocus]=R.useState(null)
+   const reviewEfforts=[{id:"auto",label:"自动"},{id:"off",label:"off"},{id:"low",label:"low"},{id:"high",label:"high"},{id:"max",label:"max"}]
    const menuRows=state.groups.flatMap(g=>g.models.map(m=>({group:g,model:m,key:modelKey(g.id,m.id)})))
    const selectedKey=modelKey(cur?.provider,cur?.model)
+   const reviewSelectedKey=reviewCfg?modelKey(reviewCfg.provider,reviewCfg.model):"__auto__"
+   function saveReviewCache(val){
+     try{if(val)localStorage.setItem(rCacheKey,JSON.stringify(val));else localStorage.removeItem(rCacheKey)}catch{}
+   }
+   function parseReviewStatus(txt){
+     if(!txt)return undefined
+     const mode=txt.match(/验收模式：(自定义|跟随主模型|配置默认)/)?.[1]
+     const target=txt.match(/当前验收模型：([^\s/（]+)\/([^\s（]+)/)
+     const eff=txt.match(/验收档位：([a-z]+)/i)?.[1]?.toLowerCase()||"auto"
+     if(mode==="自定义"&&target)return {provider:target[1],model:target[2],effort:eff}
+     if(mode==="跟随主模型"||mode==="配置默认")return null
+     return undefined
+   }
+   async function syncReview(){
+     try{
+       const res=await ctx.remote.commands.execute(sid,"/persist review",[])
+       const txt=res?.ok&&res.value?.result?.kind==="success"?res.value.result.text||"":""
+       const parsed=parseReviewStatus(txt)
+       if(parsed!==undefined){
+         setReviewCfg(parsed)
+         setReviewDraftEff(parsed?.effort||"auto")
+         saveReviewCache(parsed)
+         setReviewErr("")
+       }
+     }catch{}
+   }
+   async function setReviewer(next,effOverride){
+     if(reviewBusy)return
+     setReviewBusy(true);setReviewErr("")
+     try{
+       const eff=effOverride||"auto"
+       const cmd=next===null?"/persist review auto":"/persist review "+next.provider+" "+next.model+(eff!=="auto"?" "+eff:"")
+       const res=await ctx.remote.commands.execute(sid,cmd,[])
+       if(!res?.ok||res.value?.result?.kind!=="success")throw Error(res?.value?.result?.text||"设置失败")
+       const txt=res.value.result.text||""
+       if(/用法：|不支持/.test(txt))throw Error(txt.slice(0,40))
+       if(next===null){
+         setReviewCfg(null);setReviewDraftEff("auto");saveReviewCache(null)
+       }else{
+         const saved={provider:next.provider,model:next.model,effort:eff}
+         setReviewCfg(saved);setReviewDraftEff(eff);saveReviewCache(saved)
+       }
+     }catch(err){
+       setReviewErr("验收切换失败 · "+String(err?.message||"请重试").slice(0,32))
+     }finally{setReviewBusy(false)}
+   }
    const action=R.useRef(null),frame=R.useRef(0)
    action.current=()=>choose(end)
    function clearDrag(){
@@ -297,18 +408,30 @@ window.__ModuleLoader__.load({id:"dsh-persistent-repair",factory:require=>{
      win.document.addEventListener("visibilitychange",visibility)
      return ()=>{win.removeEventListener("blur",abort);win.removeEventListener("keyup",release,true);win.document.removeEventListener("visibilitychange",visibility);clearTimeout(hold.current?.timer);hold.current=null;cancelAnimationFrame(frame.current);frame.current=0;drag.current=null}
    },[open])
-   R.useLayoutEffect(()=>{if(running||!open||list||disabled||hold.current?.model!==selectedKey&&hold.current)abort()},[running,open,list,disabled,selectedKey])
+   R.useLayoutEffect(()=>{if(running||!open||inSub||disabled||hold.current?.model!==selectedKey&&hold.current)abort()},[running,open,inSub,disabled,selectedKey])
    const results=menuRows
    const activeKey=results.some(r=>r.key===focusKey)?focusKey:results.find(r=>r.key===selectedKey)?.key??results[0]?.key
    const selectedIndex=results.findIndex(r=>r.key===activeKey)
    const locked=running||busy||!!ctx.sessions.subagentAddress?.(sid)
    function back(){
-     setList(false);setError("");setFocusKey(null)
-     requestAnimationFrame(()=>pickRef.current?.focus({preventScroll:true}))
+     const from=viewRef.current
+     setView("slider");setError("");setReviewErr("");setSnapErr("");setSnapMsg("");setConfirmSnap(null);setFocusKey(null);setReviewFocus(null)
+     requestAnimationFrame(()=>(from==="review"?reviewBtnRef:from==="rollback"?snapBtnRef:pickRef).current?.focus({preventScroll:true}))
    }
    function modelMenu(){
      if(!open)return
-     abort();setError("");setList(true);setFocusKey(selectedKey)
+     abort();setError("");setView("list");setFocusKey(selectedKey)
+   }
+   function openReviewMenu(){
+     if(!open)return
+     abort();setError("");setReviewErr("");setView("review");setReviewFocus(reviewSelectedKey)
+     syncReview()
+     if(!state.groups.length)dir.load().catch(()=>{})
+   }
+   function openRollbackMenu(){
+     if(!open)return
+     abort();setError("");setSnapErr("");setSnapMsg("");setConfirmSnap(null);setView("rollback")
+     syncSnap()
    }
    async function pick(row){
      if(lock.current||locked||!row)return
@@ -335,16 +458,30 @@ window.__ModuleLoader__.load({id:"dsh-persistent-repair",factory:require=>{
      setFocusKey(results[k].key)
      menuRef.current?.querySelectorAll(".dp37-option")[k]?.focus({preventScroll:true})
    }
+   function reviewMenuKeys(e){
+     if(e.isComposing||e.nativeEvent?.isComposing)return
+     if(e.key==="ArrowLeft"){e.preventDefault();back();return}
+     const opts=reviewRef.current?.querySelectorAll(".dp37-option")||[]
+     if(!opts.length)return
+     if(!["ArrowUp","ArrowDown","Home","End"].includes(e.key))return
+     e.preventDefault()
+     const curIdx=Math.max(0,[...opts].indexOf(e.target))
+     const k=e.key==="Home"?0:e.key==="End"?opts.length-1:(curIdx+(e.key==="ArrowDown"?1:-1)+opts.length)%opts.length
+     opts[k]?.focus({preventScroll:true})
+   }
    R.useLayoutEffect(()=>{
-     if(!open||!list)return
-     const target=menuRef.current
+     if(!open||!inSub)return
+     const target=isReview?reviewRef.current:isRollback?snapRef.current:menuRef.current
      target?.focus({preventScroll:true})
-   },[open,list])
+   },[open,inSub,isReview,isRollback])
    R.useLayoutEffect(()=>{
      if(list)menuRef.current?.querySelector(".dp37-focused")?.scrollIntoView({block:"nearest"})
    },[list,activeKey])
-   const tip=R.useRef(null),timer=R.useRef(null),toggleRef=R.useRef(null),listRef=R.useRef(false)
-   listRef.current=list
+   R.useLayoutEffect(()=>{
+     if(isReview)reviewRef.current?.querySelector(".dp37-focused")?.scrollIntoView({block:"nearest"})
+   },[isReview,reviewFocus])
+   const tip=R.useRef(null),timer=R.useRef(null),toggleRef=R.useRef(null),inSubRef=R.useRef(false)
+   inSubRef.current=inSub
    const defaultModel=p.defaultModel
    const fallback=menuRows.find(r=>r.group.id===defaultModel?.provider&&r.model.id===defaultModel?.model)
    function hideTip(){
@@ -366,7 +503,7 @@ window.__ModuleLoader__.load({id:"dsh-persistent-repair",factory:require=>{
    function togglePanel(){
      hideTip()
      if(open){close();return}
-     setOpen(true);dir.load().catch(()=>setError("模型列表加载失败"))
+     setOpen(true);dir.load().catch(()=>setError("模型列表加载失败"));syncReview();syncSnap()
    }
    toggleRef.current=togglePanel
    R.useEffect(()=>{
@@ -397,7 +534,71 @@ window.__ModuleLoader__.load({id:"dsh-persistent-repair",factory:require=>{
        !!state.failures?.length&&h("button",{type:"button",className:"dp37-back",onClick:()=>dir.load().catch(()=>setError("请检查模型配置"))},"重新加载失败的模型组"),
        (error||running)&&h("div",{className:"dp37-status dp37-error",role:"status"},error||"任务运行中，暂不能切换模型"))
    }
-   function close(){setList(false);setFocusKey(null);setOpen(false);abort();setError("")}
+   function reviewMenu(){
+     const groups=state.groups.filter(g=>g.models.length)
+     const customMissing=reviewCfg&&!results.some(r=>r.group.id===reviewCfg.provider&&r.model.id===reviewCfg.model)
+     return h("div",{ref:reviewRef,className:"dp37-menu",tabIndex:-1,role:"menu","aria-label":"验收模型",onKeyDown:reviewMenuKeys},
+       h("button",{type:"button",className:"dp37-back",onClick:back,title:"返回推理强度"},"验收模型"),
+       h("div",{className:"dp37-efforts",role:"group","aria-label":"验收推理档位"},
+         reviewEfforts.map(ef=>h("button",{type:"button",key:ef.id,disabled:reviewBusy,
+           className:"dp37-epill"+(reviewDraftEff===ef.id?" on":""),
+           title:reviewCfg?"立即将验收档位切换为 "+ef.label:"选择模型后使用 "+ef.label+" 档位",
+           onClick:()=>{setReviewDraftEff(ef.id);if(reviewCfg)setReviewer(reviewCfg,ef.id)}},ef.label))),
+       h("button",{type:"button",role:"menuitemradio","aria-checked":!reviewCfg,disabled:reviewBusy,
+         className:"dp37-option"+(reviewFocus==="__auto__"?" dp37-focused":""),
+         title:"跟随当前主模型，并自动优先尝试 off→low 低档位验收",
+         onFocus:()=>setReviewFocus("__auto__"),onClick:()=>setReviewer(null)},
+         h("span",{className:"dp37-text"},"跟随主模型（自动降档 off→low）"),!reviewCfg&&icon("check",18)),
+       customMissing&&h("div",{className:"dp37-status"},"当前自定义："+reviewCfg.provider+"/"+reviewCfg.model),
+       !results.length&&h("div",{className:"dp37-status"},state.status==="loading"?"加载中…":"暂无可用模型"),
+       groups.map(g=>h(R.Fragment,{key:g.id},
+         h("div",{className:"dp37-group"},groups.length===1?"推荐模型集":g.name||g.id),
+         results.filter(r=>r.group===g).map(row=>h("button",{type:"button",key:row.key,role:"menuitemradio","aria-checked":row.key===reviewSelectedKey,disabled:reviewBusy,
+          className:"dp37-option"+(reviewFocus===row.key?" dp37-focused":""),title:"设为独立验收模型（"+row.group.id+"/"+row.model.id+"），重启保留",
+          onFocus:()=>setReviewFocus(row.key),onClick:()=>setReviewer({provider:row.group.id,model:row.model.id},reviewDraftEff)},
+          h("span",{className:"dp37-text"},row.model.name||row.model.id),row.key===reviewSelectedKey&&icon("check",18))))),
+       reviewErr&&h("div",{className:"dp37-status dp37-error",role:"status"},reviewErr))
+   }
+   function fmtTime(iso){
+     if(!iso)return ""
+     const d=new Date(iso)
+     if(Number.isNaN(d.getTime()))return String(iso).slice(5,19).replace("T"," ")
+     const p=n=>String(n).padStart(2,"0")
+     return p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds())
+   }
+   function rollbackMenu(){
+     const snaps=snapState?.snapshots||[]
+     const supported=snapState?.supported!==false
+     return h("div",{ref:snapRef,className:"dp37-menu",tabIndex:-1,role:"menu","aria-label":"工作区回滚",onKeyDown:e=>{if(e.key==="ArrowLeft"){e.preventDefault();back()}}},
+       h("button",{type:"button",className:"dp37-back",onClick:back,title:"返回推理强度"},"工作区回滚"),
+       !snapState&&h("div",{className:"dp37-status"},"正在检查工作区 Git 状态…"),
+       snapState&&!supported&&h("div",{className:"dp37-status"},snapState.message||"当前工作区不支持 Git 快照回滚。"),
+       snapState&&supported&&h(R.Fragment,null,
+         h("div",{className:"dp37-snap-bar"},
+           h("span",{className:"dp37-snap-meta",title:snapState.repo},(snapState.repo||"工作区")+" · 改动 "+(snapState.dirty??0)+" 处"),
+           h("button",{type:"button",className:"dp37-snap-btn",disabled:snapBusy,onClick:()=>runSnapCmd("/persist snap create")},"保存快照")),
+         h("button",{type:"button",className:"dp37-snap-toggle",disabled:snapBusy,role:"switch","aria-checked":!!snapState.autoSnapshot,
+           title:"开启后仅在持续模式启动前自动保存快照，不会自动回滚",
+           onClick:()=>runSnapCmd("/persist snap auto "+(snapState.autoSnapshot?"off":"on"),false)},
+           h("span",null,"启动前自动存档（不自动回滚）"),
+           h("span",{className:"dp37-snap-switch"+(snapState.autoSnapshot?" on":""),"aria-hidden":true})),
+         !snaps.length&&h("div",{className:"dp37-status"},"暂无快照。点右上「保存快照」创建隔离存档（不污染分支和 stash）。"),
+         snaps.map(row=>h("div",{key:row.id,className:"dp37-snap-item"},
+           h("button",{type:"button",className:"dp37-snap-row",disabled:snapBusy,onClick:()=>setConfirmSnap(confirmSnap===row.id?null:row.id)},
+             h("div",{className:"dp37-snap-info"},
+               h("span",{className:"dp37-snap-label"},row.label),
+               h("span",{className:"dp37-snap-sub"},row.short+" · "+fmtTime(row.at))),
+             h("span",{style:{fontSize:12,color:running?"#777":"#f4b07e",flexShrink:0}},confirmSnap===row.id?"取消":running?"运行中":"回滚")),
+           confirmSnap===row.id&&h("div",{className:"dp37-snap-confirm"},
+             h("span",null,"会先备份当前状态再恢复"),
+             h("div",{className:"dp37-snap-actions"},
+               h("button",{type:"button",className:"dp37-snap-act",onClick:()=>setConfirmSnap(null)},"取消"),
+               h("button",{type:"button",className:"dp37-snap-act danger",disabled:snapBusy||running,onClick:()=>runSnapCmd("/persist snap restore "+row.id)},"确认回滚")))))),
+       running&&snapState&&supported&&h("div",{className:"dp37-status"},"任务运行中：可创建快照，请停止后再回滚。"),
+       snapMsg&&h("div",{className:"dp37-status dp37-ok",role:"status"},snapMsg),
+       snapErr&&h("div",{className:"dp37-status dp37-error",role:"status"},snapErr))
+   }
+   function close(){setView("slider");setFocusKey(null);setReviewFocus(null);setConfirmSnap(null);setOpen(false);abort();setError("");setReviewErr("");setSnapErr("");setSnapMsg("")}
    R.useLayoutEffect(()=>{
      const el=panel.current,anchor=trigger.current
      if(!open||!el||!anchor)return
@@ -406,14 +607,14 @@ window.__ModuleLoader__.load({id:"dsh-persistent-repair",factory:require=>{
        const a=anchor.getBoundingClientRect(),w=el.offsetWidth
        el.style.left=Math.max(8,Math.min(win.innerWidth-w-8,a.left+(a.width-w)/2))+"px"
        const up=a.top-17,down=win.innerHeight-a.bottom-17
-       const above=up>=Math.min(400,parseInt(el.style.getPropertyValue("--list-h"))||120)||up>=down
+       const above=up>=Math.min(400,parseInt(el.style.getPropertyValue("--list-h"))||148)||up>=down
        el.style.setProperty("--room",Math.max(110,above?up:down)+"px")
        el.style.bottom=above?win.innerHeight-a.top+9+"px":"auto"
        el.style.top=above?"auto":a.bottom+9+"px"
        el.style.transformOrigin=above?"50% 100%":"50% 0%"
      }
      const outside=e=>{if(!el.contains(e.target)&&!anchor.contains(e.target))close()}
-     const key=e=>{if(e.key==="Escape"){e.stopPropagation();if(listRef.current)back();else{close();anchor.focus()}}}
+     const key=e=>{if(e.key==="Escape"){e.stopPropagation();if(inSubRef.current)back();else{close();anchor.focus()}}}
      el.showPopover();place()
      doc.addEventListener("pointerdown",outside,true);doc.addEventListener("keydown",key,true)
      win.addEventListener("resize",place);win.addEventListener("scroll",place,true)
@@ -511,15 +712,25 @@ window.__ModuleLoader__.load({id:"dsh-persistent-repair",factory:require=>{
    const ink=inf?"#c694ff":levels[pos]?.label==="Max"?"#91c7ff":pos<0?"#d4d1d4":pos===0?"#9dd5fe":pos===1?"#85beff":"#a7a6ff"
    const title=running?(active?"关闭持续模式":"当前任务运行中"):inf?"Persistent · "+(levels.at(-1)?.label||"当前推理档位")+" 推理，持续执行并独立验收":label(pos)
    const utility=(side,glyph,desc,fn,off)=>h("button",{type:"button",className:"dp36-util dp36-"+glyph,style:{[side]:6},title:desc,"aria-label":desc,onClick:fn,disabled:off},icon(glyph))
+   const reviewModelName=reviewCfg?(menuRows.find(r=>r.group.id===reviewCfg.provider&&r.model.id===reviewCfg.model)?.model.name||reviewCfg.model):""
+   const reviewSummary=reviewCfg?"验收 · "+reviewModelName+" ("+(reviewCfg.effort==="auto"?"自动":reviewCfg.effort)+")":"验收 · 跟随主模型 (自动降档)"
+   const snapCount=snapState?.snapshots?.length||0
+   const listHeight=isReview
+     ?Math.min(420,128+state.groups.length*28+menuRows.length*36+(reviewErr?36:0))
+     :isRollback
+       ?Math.min(420,(!snapState||snapState.supported===false?118:118+Math.max(1,snapCount)*42+(confirmSnap?34:0)+(running?28:0)+(snapMsg||snapErr?34:0)))
+       :Math.min(400,73+state.groups.length*28+menuRows.length*36+(error||running?36:0))
    return h("div",{className:"dp36 dp37-unified",style:{display:"inline-flex",alignItems:"center"}},
     h("style",null,css),
     h("div",{ref:tip,popover:"manual",role:"tooltip",className:"dp37-tip"},"选择推理强度",h("kbd",null,"Ctrl+Shift+M")),
     h("button",{type:"button",ref:trigger,className:"dp36-pill"+(on?" active":""),"aria-expanded":open,"aria-controls":id,"aria-label":name+" "+label(actual)+" 选择推理强度","aria-keyshortcuts":"Control+Shift+M",onMouseEnter:showTip,onMouseLeave:hideTip,onMouseDown:e=>e.preventDefault(),onClick:togglePanel},
       h("span",{className:"dp37-text"},name),h("span",{className:"dp37-effort"},on?icon("loop",19):label(actual))),
-    h("div",{className:"dp36-panel"+(list?" dp37-list":""),popover:"manual",ref:panel,id,role:"dialog","aria-label":list?"选择模型":"选择推理强度",style:{"--list-h":Math.min(400,73+state.groups.length*28+menuRows.length*36+(error||running?36:0))+"px","--ink":ink,"--blue":pos>=2?"#6166eb":"#147cfc"},onKeyDown:e=>e.stopPropagation()},
+    h("div",{className:"dp36-panel"+(inSub?" dp37-list":""),popover:"manual",ref:panel,id,role:"dialog","aria-label":inSub?(isReview?"验收模型":isRollback?"工作区回滚":"选择模型"):"选择推理强度",style:{"--list-h":listHeight+"px","--ink":ink,"--blue":pos>=2?"#6166eb":"#147cfc"},onKeyDown:e=>e.stopPropagation()},
       list&&menu(),
-      h("div",{className:"dp37-view"+(charging?" dp38-charging":""),"aria-hidden":list},
-      utility("left","flash","切换到低推理档位",()=>choose(Math.max(0,levels.findIndex(l=>l.label==="Low"))),disabled||running||!end),
+      isReview&&reviewMenu(),
+      isRollback&&rollbackMenu(),
+      h("div",{className:"dp37-view"+(charging?" dp38-charging":""),"aria-hidden":inSub},
+      h("button",{type:"button",ref:snapBtnRef,className:"dp36-util dp36-history",style:{left:6},title:snapCount?"工作区回滚（已有 "+snapCount+" 个快照）":"工作区回滚 · 管理 Git 快照","aria-label":"工作区回滚",onClick:openRollbackMenu,disabled:charging},icon("history"),snapCount>0&&h("span",{className:"dp37-snap-dot","aria-hidden":true})),
       utility("right","reset","恢复默认档位并关闭持续模式",()=>choose(Math.max(0,levels.findIndex(l=>l.id===model?.reasoning?.defaultEffort))),disabled||running||!end),
       h("div",{key:label(pos),className:"dp36-level","aria-live":"polite"},charging?h("span",{className:"dp38-word"},"Persistent"):pending&&running?"停止中":label(pos)),
       charging?h("div",{className:"dp38-prompt",role:"status"},"继续按住即可启用"):h("button",{type:"button",className:"dp36-model",ref:pickRef,title:name,onClick:modelMenu},h("span",null,name),icon("chev",12)),
@@ -531,7 +742,8 @@ window.__ModuleLoader__.load({id:"dsh-persistent-repair",factory:require=>{
         levels.map((l,i)=>h("span",{key:l.id,className:"dp36-dot",style:{left:xCss(i)}})),
         h("span",{className:"dp36-orb","aria-hidden":true},icon("loop",21)),
         h("span",{className:"dp36-thumb","aria-hidden":true},icon("loop",21))),
-      running&&active&&!turnedOff&&h("button",{type:"button",style:{position:"absolute",bottom:11,left:14,right:14,height:40,borderRadius:24,color:"white",background:"#20132a88",zIndex:4,fontSize:14},disabled:busy,onClick:()=>choose(0)},"关闭持续模式"),
+      running&&active&&!turnedOff&&h("button",{type:"button",style:{position:"absolute",bottom:37,left:14,right:14,height:40,borderRadius:24,color:"white",background:"#20132a88",zIndex:4,fontSize:14},disabled:busy,onClick:()=>choose(0)},"关闭持续模式"),
+      !charging&&h("button",{type:"button",ref:reviewBtnRef,className:"dp37-review-row"+(reviewCfg?" custom":""),title:"选择独立验收模型与推理档位（支持持久化，运行中也可切换）",onClick:openReviewMenu},h("span",{className:"dp37-text"},reviewSummary),icon("chev",12)),
       (error||running&&!active)&&h("div",{className:"dp36-note",role:"status"},error||"运行中，请在下一次发送前设置"))))
   }
   ctx.inject(["modelDirectories"],scope=>scope.slots.inject("conversation.input.right",()=>scope.slots.register({name:"conversation.input.right",id:"dsh-continuous-toggle",order:5,label:"推理强度和持续模式",inject:sid=>({dir:scope.modelDirectories.directoryFor(sid),defaultModel:scope.modelDirectories.catalogState?.getSnapshot()?.value?.default})},props=>h(Toggle,{...props,key:props.sessionId}))))
