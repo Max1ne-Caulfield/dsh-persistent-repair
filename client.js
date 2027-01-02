@@ -174,6 +174,58 @@ window.__ModuleLoader__.load({id:"dsh-persistent-repair",factory:require=>{
       }},icon("loop",17),pending?"关闭中":error||(known?"关闭持续":"×"))
   }
   ctx.slots.inject("conversation.input.left",()=>ctx.slots.register({name:"conversation.input.left",id:"dsh-persistent-disable",order:1,label:"关闭持续模式"},props=>h(LiveOff,{...props,key:"off-"+props.sessionId})))
+  const isMac=typeof navigator!=="undefined"&&/Mac|iPhone|iPad|iPod/i.test(navigator.platform||navigator.userAgent)
+  const modLabel=isMac?"⌘+Return":"Ctrl+Enter"
+  function QuickSteer(p){
+    const sid=p.sessionId
+    const session=p.useSession?p.useSession(x=>x):p.session
+    const input=p.useInput?p.useInput(x=>x):p.input
+    const running=!!session?.running,removed=!!session?.removed,blank=!!session?.blank
+    const draft=input?.draft??"",phase=input?.phase
+    const attachments=input?.attachmentIds?.length??input?.imageIds?.length??0
+    const canSteer=running&&!removed&&!blank&&draft.trim().length>0&&!/^\s*\//.test(draft)&&attachments===0&&phase==="plain"
+    const [pending,setPending]=R.useState(false),[error,setError]=R.useState("")
+    const btnRef=R.useRef(null),stateRef=R.useRef(null)
+    stateRef.current={sid,draft,canSteer,pending,running,inputActions:p.inputActions}
+    const fire=R.useCallback(async()=>{
+      const st=stateRef.current
+      if(!st?.canSteer||st.pending)return
+      setPending(true);setError("")
+      try{
+        const face=ctx.sessions.binding(st.sid)?.session
+        if(!face)throw Error("无会话")
+        const cancelled=await face.cancel()
+        if(cancelled&&cancelled.ok===false)throw Error(cancelled.error?.code||"取消失败")
+        const res=await face.prompt([{type:"text",text:st.draft}],"steer")
+        if(res&&res.ok===true)st.inputActions?.setDraft("")
+        else throw Error(res?.error?.code||"发送失败")
+      }catch(err){setError(String(err?.message||"插话失败").slice(0,18))}
+      finally{setPending(false)}
+    },[])
+    R.useEffect(()=>{
+      if(!running){setError("");return}
+      const onKey=e=>{
+        const st=stateRef.current
+        if(!st?.canSteer||st.pending)return
+        if(e.key!=="Enter"||!(e.ctrlKey||e.metaKey)||e.shiftKey||e.altKey||e.isComposing||e.keyCode===229||e.repeat)return
+        const target=e.target
+        if(!(target instanceof HTMLElement))return
+        const card=target.closest("[data-composer-card]")
+        if(!card||card.querySelector('[role="listbox"]'))return
+        const own=btnRef.current?.closest("[data-composer-card]")
+        if(own&&card!==own)return
+        e.preventDefault();e.stopPropagation()
+        fire()
+      }
+      document.addEventListener("keydown",onKey,true)
+      return ()=>document.removeEventListener("keydown",onKey,true)
+    },[running,fire])
+    if(!canSteer&&!error)return null
+    return h("button",{ref:btnRef,type:"button","aria-label":"立即打断并插话",title:error||("立即打断当前请求并插话 ("+modLabel+")，不影响原生队列显示"),disabled:pending||!canSteer,
+      style:{display:"inline-flex",alignItems:"center",gap:3,flexShrink:0,padding:"0 8px",height:27,borderRadius:15,border:"1px solid "+(error?"#ff906a99":"#5da9ff66"),cursor:canSteer&&!pending?"pointer":"default",color:error?"#ff906a":"#7bc0ff",background:"#3b82f614",fontSize:12,whiteSpace:"nowrap"},
+      onMouseDown:e=>e.preventDefault(),onClick:fire},icon("flash",14),pending?"打断中":error||"插话")
+  }
+  ctx.slots.inject("conversation.input.left",()=>ctx.slots.register({name:"conversation.input.left",id:"dsh-persistent-steer",order:2,label:"立即打断并插话"},props=>h(QuickSteer,{...props,key:"steer-"+props.sessionId})))
   function Toggle(p){
    const session=p.useSession?p.useSession(x=>x):p.session,input=p.useInput?p.useInput(x=>x):p.input
    const sid=p.sessionId,dir=p.dir,store=dir.store
